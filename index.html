@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>งป.1.1 งานพัฒนาเว็บไซต์โรงเรียน</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --t900: #134e4a;
+    --t700: #0f766e;
+    --t600: #0d9488;
+    --t500: #14b8a6;
+    --t400: #2dd4bf;
+    --t300: #5eead4;
+    --t100: #ccfbf1;
+    --t50:  #f0fdfa;
+    --cyan: #0891b2;
+    --slate:    #0f2027;
+    --slate-mid:#1e3a3a;
+    --slate-lt: #4d7c76;
+    --border:   #99f6e4;
+    --bg:       #f0fdfa;
+    --white:    #ffffff;
+    --green:    #16a34a;
+    --amber:    #d97706;
+    --blue:     #2563eb;
+    --red:      #dc2626;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
+    background: var(--bg);
+    color: var(--slate);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: linear-gradient(135deg, #134e4a 0%, #0d9488 55%, #2dd4bf 100%);
+    color: white; padding: 28px 40px 0; position: relative; overflow: hidden;
+  }
+  .site-header::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 88% 0%, rgba(255,255,255,.18) 0%, transparent 55%),
+                repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,0.025) 20px, rgba(255,255,255,0.025) 40px);
+  }
+  .header-inner { position: relative; max-width: 1100px; margin: 0 auto; }
+  .header-badge {
+    display: inline-block; background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.35); border-radius: 20px;
+    padding: 4px 14px; font-size: 12px; letter-spacing: .5px; margin-bottom: 10px;
+  }
+  .header-title { font-size: 24px; font-weight: 700; line-height: 1.5; margin-bottom: 4px; }
+  .header-sub   { font-size: 13px; opacity: .82; margin-bottom: 6px; }
+  .header-meta  { display: flex; gap: 20px; font-size: 12px; opacity: .88; margin-bottom: 22px; flex-wrap: wrap; }
+  .header-meta span { display: flex; align-items: center; gap: 5px; }
+
+  /* TABS */
+  .tab-bar { display: flex; gap: 4px; position: relative; z-index: 1; }
+  .tab-btn {
+    padding: 10px 26px; border: none;
+    background: rgba(255,255,255,.14); color: rgba(255,255,255,.78);
+    font-family: inherit; font-size: 14px; font-weight: 500;
+    border-radius: 8px 8px 0 0; cursor: pointer; transition: all .2s;
+  }
+  .tab-btn.active { background: var(--white); color: var(--t900); font-weight: 700; }
+  .tab-btn:hover:not(.active) { background: rgba(255,255,255,.25); color: white; }
+
+  /* LAYOUT */
+  .content { max-width: 1100px; margin: 0 auto; padding: 32px 20px 56px; }
+  .tab-panel { display: none; animation: fadeIn .3s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* CARD */
+  .card {
+    background: white; border-radius: 16px; border: 1px solid var(--border);
+    padding: 28px; box-shadow: 0 2px 12px rgba(13,148,136,.07); margin-bottom: 24px;
+  }
+  .card-title {
+    font-size: 15px; font-weight: 700; color: var(--t900);
+    margin-bottom: 20px; display: flex; align-items: center; gap: 8px;
+  }
+  .card-title::before {
+    content: ''; display: block; width: 4px; height: 20px;
+    background: linear-gradient(180deg, var(--t600), var(--t400)); border-radius: 2px;
+  }
+
+  /* GRIDS */
+  .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  /* STAT BOXES */
+  .stat-box {
+    background: white; border-radius: 14px; border: 1px solid var(--border);
+    padding: 22px 16px; text-align: center;
+    box-shadow: 0 1px 5px rgba(13,148,136,.08); position: relative; overflow: hidden;
+  }
+  .stat-box::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px; border-radius: 0 0 14px 14px;
+  }
+  .stat-box.t1::after { background: var(--t600); }
+  .stat-box.t2::after { background: var(--t500); }
+  .stat-box.t3::after { background: var(--t400); }
+  .stat-box.t4::after { background: var(--green); }
+  .stat-num { font-size: 32px; font-weight: 700; line-height: 1; margin-bottom: 5px; }
+  .stat-box.t1 .stat-num { color: var(--t600); }
+  .stat-box.t2 .stat-num { color: var(--t500); }
+  .stat-box.t3 .stat-num { color: var(--t400); }
+  .stat-box.t4 .stat-num { color: var(--green); }
+  .stat-label { font-size: 12px; color: var(--slate-lt); line-height: 1.5; }
+
+  /* BUDGET BARS */
+  .budget-compare-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .budget-compare-label { width: 140px; font-size: 13px; color: var(--slate-mid); flex-shrink: 0; font-weight: 500; }
+  .budget-bar-track { flex: 1; height: 34px; background: var(--t50); border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+  .budget-bar-fill {
+    height: 100%; border-radius: 8px; display: flex; align-items: center; padding-left: 12px;
+    font-size: 12px; font-weight: 700; color: white; white-space: nowrap;
+  }
+  .budget-amount { width: 140px; text-align: right; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+
+  /* DONUT */
+  .donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .donut-container { position: relative; }
+  .donut-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .donut-center {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+
+  /* KPI BARS */
+  .kpi-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .kpi-label { width: 260px; font-size: 13px; color: var(--slate-mid); flex-shrink: 0; line-height: 1.4; }
+  .kpi-track { flex: 1; height: 26px; background: var(--t50); border-radius: 8px; overflow: hidden; border: 1px solid var(--border); position: relative; }
+  .kpi-fill {
+    height: 100%; border-radius: 7px; display: flex; align-items: center;
+    padding-left: 10px; font-size: 12px; font-weight: 700; color: white;
+  }
+  .kpi-target { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(0,0,0,.25); }
+  .kpi-val { width: 60px; text-align: right; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+
+  /* PROBLEMS */
+  .problem-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 12px 14px; border-radius: 10px; margin-bottom: 10px;
+    font-size: 13px; line-height: 1.7;
+  }
+  .problem-item.prob { background: #fff0f6; border-left: 3px solid #fda4af; color: #881337; }
+  .problem-item.sugg { background: #f0fdf4; border-left: 3px solid #4ade80; color: #14532d; }
+  .problem-item .icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+  .problem-col-title {
+    font-size: 13px; font-weight: 700; padding: 8px 14px;
+    border-radius: 8px; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;
+  }
+  .problem-col-title.prob { background: #ffe4e6; color: #be123c; }
+  .problem-col-title.sugg { background: #f0fdf4; color: #15803d; }
+
+  /* FORM */
+  .form-section { margin-bottom: 28px; }
+  .form-section-title {
+    font-size: 14px; font-weight: 700; color: var(--t900);
+    background: var(--t100); padding: 8px 16px; border-radius: 8px; margin-bottom: 14px;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-label { font-size: 13px; font-weight: 500; color: var(--slate-mid); }
+  .form-control {
+    border: 1.5px solid var(--border); border-radius: 8px; padding: 9px 12px;
+    font-family: inherit; font-size: 13px; color: var(--slate);
+    outline: none; background: white; transition: border-color .2s;
+  }
+  .form-control:focus { border-color: var(--t500); box-shadow: 0 0 0 3px rgba(20,184,166,.12); }
+
+  .rating-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .rating-table th {
+    background: var(--t600); color: white; padding: 9px 12px;
+    text-align: center; font-weight: 600;
+  }
+  .rating-table th:first-child { text-align: left; border-radius: 8px 0 0 0; }
+  .rating-table th:last-child  { border-radius: 0 8px 0 0; }
+  .rating-table td { padding: 9px 12px; border-bottom: 1px solid #ccfbf1; }
+  .rating-table tr:last-child td { border-bottom: none; }
+  .rating-table tr:nth-child(even) td { background: #f0fdfa; }
+  .radio-group { display: flex; justify-content: center; }
+  .radio-opt { cursor: pointer; }
+  .radio-opt input[type=radio] { accent-color: var(--t600); width: 16px; height: 16px; }
+
+  .btn-submit {
+    background: linear-gradient(135deg, var(--t700) 0%, var(--t400) 100%);
+    color: white; border: none; border-radius: 10px;
+    padding: 12px 36px; font-family: inherit; font-size: 14px; font-weight: 600;
+    cursor: pointer; display: block; margin: 0 auto;
+    transition: opacity .2s, transform .2s;
+  }
+  .btn-submit:hover { opacity: .9; transform: translateY(-1px); }
+
+  .toast {
+    position: fixed; bottom: 28px; right: 28px;
+    background: var(--green); color: white;
+    padding: 12px 22px; border-radius: 10px; font-size: 14px; font-weight: 600;
+    box-shadow: 0 4px 16px rgba(0,0,0,.2);
+    transform: translateY(80px); opacity: 0; transition: all .4s ease; z-index: 999;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  @media (max-width: 700px) {
+    .grid-4, .grid-2, .form-row { grid-template-columns: 1fr; }
+    .site-header { padding: 20px 16px 0; }
+    .header-title { font-size: 17px; }
+    .content { padding: 20px 14px 40px; }
+    .tab-btn { padding: 10px 14px; font-size: 13px; }
+    .kpi-label { width: 150px; }
+    .budget-compare-label { width: 100px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <div class="header-inner">
+    <div class="header-badge">โครงการที่ 1 · โรงเรียนดิจิทัล (Digital Education Learning) ปีการศึกษา 2568</div>
+    <h1 class="header-title">งป.1.1 งานพัฒนาเว็บไซต์โรงเรียน</h1>
+    <p class="header-sub">โรงเรียนจอมทอง · กลุ่มบริหารงานงบประมาณและแผน · ผู้รับผิดชอบ: นายวุฒิกร คำแก้ว</p>
+    <div class="header-meta">
+      <span>📅 1 เม.ย. 2568 – 31 มี.ค. 2569</span>
+      <span>💰 งบประมาณ 13,000 บาท (ใช้เต็ม 100%)</span>
+      <span>🌐 chomthong.ac.th</span>
+    </div>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('report',this)">📊 สรุปกราฟ</button>
+      <button class="tab-btn" onclick="switchTab('assess',this)">📝 แบบประเมิน</button>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- ====== REPORT ====== -->
+  <div id="tab-report" class="tab-panel active">
+
+    <!-- Stat boxes -->
+    <div class="grid-4" style="margin-bottom:24px">
+      <div class="stat-box t1">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">พัฒนาเว็บไซต์<br>ได้ตามแผน</div>
+      </div>
+      <div class="stat-box t2">
+        <div class="stat-num">94.2%</div>
+        <div class="stat-label">เผยแพร่ข้อมูล<br>ได้ต่อเนื่อง</div>
+      </div>
+      <div class="stat-box t3">
+        <div class="stat-num">93.8%</div>
+        <div class="stat-label">ผู้ใช้เข้าถึงข้อมูล<br>สะดวก/รวดเร็ว</div>
+      </div>
+      <div class="stat-box t4">
+        <div class="stat-num">95.6%</div>
+        <div class="stat-label">ความพึงพอใจ<br>ต่อเว็บไซต์</div>
+      </div>
+    </div>
+
+    <!-- งบประมาณ -->
+    <div class="card">
+      <div class="card-title">งบประมาณโครงการ — เปรียบเทียบการใช้จ่าย</div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:32px;align-items:start">
+        <div>
+          <div class="budget-compare-row">
+            <div class="budget-compare-label">งบที่ตั้งไว้</div>
+            <div class="budget-bar-track">
+              <div class="budget-bar-fill" style="width:100%;background:linear-gradient(90deg,#5eead4,#2dd4bf)">100%</div>
+            </div>
+            <div class="budget-amount" style="color:var(--t700)">13,000 บาท</div>
+          </div>
+          <div class="budget-compare-row">
+            <div class="budget-compare-label">ใช้จริง</div>
+            <div class="budget-bar-track">
+              <div class="budget-bar-fill" style="width:100%;background:linear-gradient(90deg,var(--t700),var(--t500))">100%</div>
+            </div>
+            <div class="budget-amount" style="color:var(--t600)">13,000 บาท</div>
+          </div>
+          <div class="budget-compare-row">
+            <div class="budget-compare-label">คงเหลือ</div>
+            <div class="budget-bar-track">
+              <div class="budget-bar-fill" style="width:0%;background:#e5e7eb;min-width:50px;color:#9ca3af">0 บาท</div>
+            </div>
+            <div class="budget-amount" style="color:#9ca3af">0 บาท</div>
+          </div>
+
+          <div style="background:linear-gradient(135deg,var(--t100),#f0fdfa);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-top:18px;display:flex;gap:24px;flex-wrap:wrap;align-items:center">
+            <div style="text-align:center">
+              <div style="font-size:11px;color:var(--slate-lt);margin-bottom:2px">อัตราการเบิกจ่าย</div>
+              <div style="font-size:28px;font-weight:700;color:var(--t600)">100%</div>
+            </div>
+            <div style="text-align:center">
+              <div style="font-size:11px;color:var(--slate-lt);margin-bottom:2px">วงเงินทั้งหมด</div>
+              <div style="font-size:22px;font-weight:700;color:var(--t700)">13,000 บ.</div>
+            </div>
+            <div style="flex:1;display:flex;align-items:center">
+              <div style="font-size:12px;color:var(--t900);line-height:1.8">
+                ✅ ใช้งบประมาณ <strong>เต็มจำนวน 13,000 บาท</strong> ตามที่ตั้งไว้<br>
+                ดำเนินงานพัฒนาเว็บไซต์ได้ครบถ้วนตามแผน
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Donut งบ -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;min-width:155px">
+          <div style="font-size:12px;font-weight:600;color:var(--slate-mid);text-align:center;margin-bottom:4px">อัตราการใช้งบ</div>
+          <div class="donut-container" style="width:150px;height:150px">
+            <svg class="donut-svg" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#ccfbf1" stroke-width="14"/>
+              <!-- ใช้เต็ม 100% -->
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#0d9488" stroke-width="14"
+                stroke-dasharray="314.2 314.2" stroke-linecap="round"/>
+            </svg>
+            <div class="donut-center">
+              <div style="font-size:9px;color:#9ca3af;font-weight:600">ใช้จริง</div>
+              <div style="font-size:24px;font-weight:700;color:var(--t600)">100%</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:11px;width:100%">
+            <div style="display:flex;align-items:center;gap:7px">
+              <span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--t600);flex-shrink:0"></span>ใช้จริง (13,000 บ.)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ข้อมูลผู้ใช้งาน -->
+    <div class="card">
+      <div class="card-title">ข้อมูลผู้ใช้บริการเว็บไซต์โรงเรียน</div>
+      <div class="grid-2" style="gap:24px;align-items:center">
+        <div>
+          <div style="margin-bottom:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <span style="font-size:13px;font-weight:700;color:var(--t700)">👨‍🏫 ครู 126 คน / บุคลากร 9 คน</span>
+              <span style="font-size:20px;font-weight:700;color:var(--t600)">135 คน</span>
+            </div>
+            <div style="height:22px;background:var(--t50);border-radius:8px;overflow:hidden;border:1px solid var(--border)">
+              <div style="height:100%;width:100%;background:linear-gradient(90deg,var(--t700),var(--t400));border-radius:8px;display:flex;align-items:center;padding-left:12px">
+                <span style="font-size:11px;font-weight:700;color:white">ครู 126 / บุคลากร 9 (5.4%)</span>
+              </div>
+            </div>
+          </div>
+          <div style="margin-bottom:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <span style="font-size:13px;font-weight:700;color:var(--t400)">🎓 นักเรียน</span>
+              <span style="font-size:20px;font-weight:700;color:var(--t400)">2,380 คน</span>
+            </div>
+            <div style="height:22px;background:var(--t50);border-radius:8px;overflow:hidden;border:1px solid var(--border)">
+              <div style="height:100%;width:94.6%;background:linear-gradient(90deg,var(--t500),var(--t300));border-radius:8px;display:flex;align-items:center;padding-left:12px">
+                <span style="font-size:11px;font-weight:700;color:white">2,380 คน (94.6%)</span>
+              </div>
+            </div>
+          </div>
+          <div style="background:linear-gradient(135deg,var(--t100),#f0fdfa);border:1px solid var(--border);border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:13px;font-weight:600;color:var(--t900)">รวมผู้ใช้บริการทั้งหมด</span>
+            <span style="font-size:26px;font-weight:700;color:var(--t600)">2,515 คน</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
+          <div class="donut-container" style="width:170px;height:170px">
+            <svg class="donut-svg" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#ccfbf1" stroke-width="14"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#2dd4bf" stroke-width="14"
+                stroke-dasharray="297.2 314.2" stroke-linecap="round"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#0d9488" stroke-width="14"
+                stroke-dasharray="17.0 314.2" stroke-dashoffset="-297.2" stroke-linecap="round"/>
+            </svg>
+            <div class="donut-center">
+              <div style="font-size:10px;color:#9ca3af;font-weight:600">รวม</div>
+              <div style="font-size:22px;font-weight:700;color:var(--t600)">2,515</div>
+              <div style="font-size:10px;color:var(--slate-lt)">คน</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:12px">
+            <div style="display:flex;align-items:center;gap:8px"><span style="width:12px;height:12px;border-radius:3px;background:var(--t400);flex-shrink:0;display:inline-block"></span>นักเรียน 2,380 คน (94.6%)</div>
+            <div style="display:flex;align-items:center;gap:8px"><span style="width:12px;height:12px;border-radius:3px;background:var(--t600);flex-shrink:0;display:inline-block"></span>ครู 126 + บุคลากร 9 คน (5.4%)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI -->
+    <div class="card">
+      <div class="card-title">ผลการดำเนินงานเชิงปริมาณ — เทียบเป้าหมาย 87%</div>
+      <div style="font-size:12px;color:var(--slate-lt);margin-bottom:20px">
+        <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:14px;height:3px;background:rgba(0,0,0,.2);display:inline-block;border-radius:2px"></span>เส้นเป้าหมาย 87%</span>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-label">เว็บไซต์ได้รับการพัฒนา/ปรับปรุงให้ใช้งานได้มีประสิทธิภาพ</div>
+        <div class="kpi-track">
+          <div class="kpi-fill" style="width:100%;background:linear-gradient(90deg,var(--t700),var(--t500))">100%</div>
+          <div class="kpi-target" style="left:87%"></div>
+        </div>
+        <div class="kpi-val" style="color:var(--t600)">100%</div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-label">การเผยแพร่ข้อมูลข่าวสารผ่านเว็บไซต์ต่อเนื่อง</div>
+        <div class="kpi-track">
+          <div class="kpi-fill" style="width:94.2%;background:linear-gradient(90deg,var(--t600),var(--t400))">94.2%</div>
+          <div class="kpi-target" style="left:87%"></div>
+        </div>
+        <div class="kpi-val" style="color:var(--t500)">94.2%</div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-label">ผู้ใช้งานเข้าถึงข้อมูลของโรงเรียนได้สะดวกและรวดเร็ว</div>
+        <div class="kpi-track">
+          <div class="kpi-fill" style="width:93.8%;background:linear-gradient(90deg,var(--t500),var(--t300))">93.8%</div>
+          <div class="kpi-target" style="left:87%"></div>
+        </div>
+        <div class="kpi-val" style="color:var(--t400)">93.8%</div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi-label">ผู้ใช้บริการมีความพึงพอใจต่อการใช้งานเว็บไซต์</div>
+        <div class="kpi-track">
+          <div class="kpi-fill" style="width:95.6%;background:linear-gradient(90deg,var(--green),#22c55e)">95.6%</div>
+          <div class="kpi-target" style="left:87%"></div>
+        </div>
+        <div class="kpi-val" style="color:var(--green)">95.6%</div>
+      </div>
+
+      <div style="background:linear-gradient(135deg,var(--t100),#f0fdfa);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-top:4px;display:flex;gap:20px;flex-wrap:wrap">
+        <div style="text-align:center"><div style="font-size:10px;color:var(--slate-lt)">ต่ำสุด vs เป้า</div><div style="font-size:18px;font-weight:700;color:var(--t600)">+6.8%</div></div>
+        <div style="text-align:center"><div style="font-size:10px;color:var(--slate-lt)">สูงสุด vs เป้า</div><div style="font-size:18px;font-weight:700;color:var(--green)">+13%</div></div>
+        <div style="flex:1;display:flex;align-items:center;font-size:12px;color:var(--t900);line-height:1.7">
+          ✅ ทุกตัวชี้วัดเกินเป้าหมาย 87% ที่กำหนดไว้ ตั้งแต่ <strong>+6.8%</strong> ถึง <strong>+13%</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- ภาพรวมความพึงพอใจ + เกรด -->
+    <div class="card">
+      <div class="card-title">ภาพรวมความพึงพอใจต่อเว็บไซต์โรงเรียน</div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;margin-bottom:20px">
+        <div>
+          <div style="margin-bottom:18px">
+            <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px">
+              <span style="font-weight:600;color:var(--slate-mid)">คะแนนเฉลี่ยภาพรวมทุกด้าน</span>
+              <span style="font-weight:700;color:var(--t600)">4.53 / 5.00</span>
+            </div>
+            <div style="height:16px;background:var(--t50);border-radius:99px;overflow:hidden;border:1px solid var(--border)">
+              <div style="height:100%;width:90.6%;background:linear-gradient(90deg,var(--t700),var(--t400));border-radius:99px"></div>
+            </div>
+            <div style="font-size:11px;color:var(--slate-lt);margin-top:5px;text-align:right">90.6% ของคะแนนเต็ม</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div style="background:var(--t50);border-radius:10px;padding:12px;border:1px solid var(--border)">
+              <div style="font-size:11px;color:var(--slate-lt);margin-bottom:4px">ด้านความพึงพอใจ (ส่วนที่ 2)</div>
+              <div style="font-size:24px;font-weight:700;color:var(--t600)">4.55</div>
+              <div style="font-size:11px;color:var(--slate-lt)">/ 5.00 · 7 รายการ</div>
+            </div>
+            <div style="background:var(--t50);border-radius:10px;padding:12px;border:1px solid var(--border)">
+              <div style="font-size:11px;color:var(--slate-lt);margin-bottom:4px">ด้านคุณภาพเนื้อหา (ส่วนที่ 3)</div>
+              <div style="font-size:24px;font-weight:700;color:var(--t400)">4.51</div>
+              <div style="font-size:11px;color:var(--slate-lt)">/ 5.00 · 5 รายการ</div>
+            </div>
+          </div>
+        </div>
+        <!-- Grade -->
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;min-width:130px">
+          <div style="font-size:12px;font-weight:600;color:var(--slate-mid)">ระดับคุณภาพ</div>
+          <div style="width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--t600),var(--t300));display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(13,148,136,.35)">
+            <div style="font-size:52px;font-weight:900;color:white;line-height:1">A+</div>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:var(--t700)">ระดับดีมาก</div>
+          <div style="font-size:11px;color:var(--slate-lt);text-align:center">เฉลี่ย 4.53 / 5.00</div>
+        </div>
+      </div>
+      <!-- เกณฑ์ -->
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div style="flex:1;min-width:70px;padding:8px 6px;border-radius:8px;text-align:center;background:linear-gradient(135deg,var(--t600),var(--t300));color:white;box-shadow:0 2px 8px rgba(13,148,136,.35);transform:scale(1.06)">
+          <div style="font-size:16px;font-weight:800">A+</div>
+          <div style="font-size:10px;opacity:.9">4.50–5.00</div>
+          <div style="font-size:10px;opacity:.9">ดีมาก ◄</div>
+        </div>
+        <div style="flex:1;min-width:70px;padding:8px 6px;border-radius:8px;text-align:center;background:#dcfce7;color:#15803d;border:1px solid #bbf7d0">
+          <div style="font-size:16px;font-weight:800">A</div>
+          <div style="font-size:10px">4.00–4.49</div>
+          <div style="font-size:10px">ดี</div>
+        </div>
+        <div style="flex:1;min-width:70px;padding:8px 6px;border-radius:8px;text-align:center;background:#f1f5f9;color:#64748b;border:1px solid #e2e8f0">
+          <div style="font-size:16px;font-weight:800">B</div>
+          <div style="font-size:10px">3.50–3.99</div>
+          <div style="font-size:10px">ปานกลาง</div>
+        </div>
+        <div style="flex:1;min-width:70px;padding:8px 6px;border-radius:8px;text-align:center;background:#f1f5f9;color:#64748b;border:1px solid #e2e8f0">
+          <div style="font-size:16px;font-weight:800">C</div>
+          <div style="font-size:10px">3.00–3.49</div>
+          <div style="font-size:10px">พอใช้</div>
+        </div>
+        <div style="flex:1;min-width:70px;padding:8px 6px;border-radius:8px;text-align:center;background:#f1f5f9;color:#64748b;border:1px solid #e2e8f0">
+          <div style="font-size:16px;font-weight:800">D</div>
+          <div style="font-size:10px">ต่ำกว่า 3.00</div>
+          <div style="font-size:10px">ปรับปรุง</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- mini donuts -->
+    <div class="card">
+      <div class="card-title">ผลประเมินความพึงพอใจต่อเว็บไซต์ (ส่วนที่ 2)</div>
+      <div style="font-size:12px;color:var(--slate-lt);margin-bottom:20px">คะแนนเฉลี่ย (เต็ม 5.00)</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px" id="sat-donuts"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">ผลประเมินคุณภาพเนื้อหาและการออกแบบ (ส่วนที่ 3)</div>
+      <div style="font-size:12px;color:var(--slate-lt);margin-bottom:20px">คะแนนเฉลี่ย (เต็ม 5.00)</div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px" id="skill-donuts"></div>
+    </div>
+
+    <!-- ปัญหา -->
+    <div class="card">
+      <div class="card-title">ปัญหา อุปสรรค และข้อเสนอแนะ</div>
+      <div class="grid-2">
+        <div>
+          <div class="problem-col-title prob">⚠️ ปัญหาและอุปสรรค</div>
+          <div class="problem-item prob">
+            <span class="icon">📝</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:3px">การอัปเดตข้อมูลยังไม่ต่อเนื่อง</div>
+              ครูและบุคลากรบางส่วนยังไม่ได้ส่งข้อมูลข่าวสารเพื่อเผยแพร่อย่างสม่ำเสมอ ทำให้เนื้อหาบางหน้าไม่ได้รับการอัปเดตตามกำหนด
+            </div>
+          </div>
+          <div class="problem-item prob">
+            <span class="icon">👤</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:3px">ผู้ใช้งานบางส่วนขาดความชำนาญ</div>
+              ครูและบุคลากรบางส่วนยังขาดทักษะการใช้ระบบจัดการเนื้อหาเว็บไซต์ (CMS) ส่งผลให้การบริหารจัดการข้อมูลยังต้องพึ่งพาผู้รับผิดชอบหลัก
+            </div>
+          </div>
+          <div class="problem-item prob">
+            <span class="icon">📱</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:3px">การแสดงผลบนอุปกรณ์บางรุ่น</div>
+              เว็บไซต์อาจมีปัญหาการแสดงผลบนอุปกรณ์มือถือรุ่นเก่าหรือเบราว์เซอร์บางประเภท ต้องปรับปรุง Responsive Design เพิ่มเติม
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="problem-col-title sugg">💡 ข้อเสนอแนะ</div>
+          <div class="problem-item sugg">
+            <span class="icon">🚀</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:3px">พัฒนาเว็บไซต์ให้ทันสมัยและหลากหลาย</div>
+              ควรเพิ่มฟีเจอร์ใหม่ เช่น ระบบแจ้งเตือนข่าวสาร ปฏิทินกิจกรรมออนไลน์ และช่องทางสื่อสารกับผู้ปกครอง เพื่อเพิ่มคุณค่าของเว็บไซต์
+            </div>
+          </div>
+          <div class="problem-item sugg">
+            <span class="icon">👥</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:3px">ส่งเสริมการมีส่วนร่วมของครูในการอัปเดตข้อมูล</div>
+              กำหนดแผนงานและผู้รับผิดชอบชัดเจนในแต่ละกลุ่มสาระ เพื่อให้เนื้อหาเว็บไซต์ได้รับการอัปเดตอย่างสม่ำเสมอและครอบคลุม
+            </div>
+          </div>
+          <div class="problem-item sugg">
+            <span class="icon">🎓</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:3px">จัดอบรมการใช้งานเว็บไซต์</div>
+              จัดอบรมเชิงปฏิบัติการให้ครูและบุคลากรสามารถเผยแพร่ข้อมูลผ่านเว็บไซต์ได้อย่างอิสระ ลดการพึ่งพาผู้ดูแลระบบและเพิ่มความหลากหลายของเนื้อหา
+            </div>
+          </div>
+          <div class="problem-item sugg">
+            <span class="icon">📊</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:3px">ติดตั้งระบบ Analytics วิเคราะห์ผู้เยี่ยมชม</div>
+              ใช้ Google Analytics หรือเครื่องมือที่คล้ายกันเพื่อวิเคราะห์พฤติกรรมผู้ใช้ นำข้อมูลมาพัฒนาเนื้อหาและ UX ให้ตอบโจทย์ผู้ใช้งานมากยิ่งขึ้น
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /tab-report -->
+
+
+  <!-- ====== ASSESSMENT ====== -->
+  <div id="tab-assess" class="tab-panel">
+    <div class="card">
+      <div class="card-title">แบบประเมินความพึงพอใจ — งป.1.1 งานพัฒนาเว็บไซต์โรงเรียนจอมทอง</div>
+      <p style="font-size:13px;color:var(--slate-lt);margin-bottom:20px">แบบประเมินนี้จัดทำเพื่อสำรวจความพึงพอใจของผู้ใช้งานเว็บไซต์โรงเรียน โปรดตอบตามความเป็นจริง</p>
+
+      <div class="form-section">
+        <div class="form-section-title">ส่วนที่ 1 — ข้อมูลผู้ตอบแบบประเมิน</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">ประเภทผู้ใช้งาน</label>
+            <select class="form-control">
+              <option value="">-- เลือกประเภท --</option>
+              <option>นักเรียน ม.ต้น</option>
+              <option>นักเรียน ม.ปลาย</option>
+              <option>ครูผู้สอน</option>
+              <option>บุคลากรสายสนับสนุน</option>
+              <option>ผู้ปกครอง</option>
+              <option>บุคคลทั่วไป</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">เพศ</label>
+            <select class="form-control">
+              <option value="">-- เลือกเพศ --</option>
+              <option>ชาย</option>
+              <option>หญิง</option>
+              <option>ไม่ระบุ</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">อุปกรณ์ที่ใช้เข้าเว็บไซต์บ่อยที่สุด</label>
+            <select class="form-control">
+              <option value="">-- เลือกอุปกรณ์ --</option>
+              <option>สมาร์ทโฟน</option>
+              <option>แท็บเล็ต</option>
+              <option>คอมพิวเตอร์ตั้งโต๊ะ/โน้ตบุ๊ก</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">ความถี่ในการเยี่ยมชมเว็บไซต์</label>
+            <select class="form-control">
+              <option value="">-- เลือกความถี่ --</option>
+              <option>ทุกวัน</option>
+              <option>3–5 วัน/สัปดาห์</option>
+              <option>1–2 วัน/สัปดาห์</option>
+              <option>นาน ๆ ครั้ง</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">ส่วนที่ 2 — ความพึงพอใจต่อเว็บไซต์</div>
+        <p style="font-size:12px;color:var(--slate-lt);margin-bottom:12px">5 = ดีมาก &nbsp;4 = ดี &nbsp;3 = ปานกลาง &nbsp;2 = พอใช้ &nbsp;1 = ควรปรับปรุง</p>
+        <table class="rating-table">
+          <thead>
+            <tr><th style="width:55%">รายการประเมิน</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr>
+          </thead>
+          <tbody id="sat-items"></tbody>
+        </table>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">ส่วนที่ 3 — คุณภาพเนื้อหาและการออกแบบ</div>
+        <table class="rating-table">
+          <thead>
+            <tr><th style="width:55%">รายการประเมิน</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th></tr>
+          </thead>
+          <tbody id="skill-items"></tbody>
+        </table>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">ส่วนที่ 4 — ข้อเสนอแนะ</div>
+        <div class="form-group">
+          <label class="form-label">เนื้อหาหรือฟีเจอร์ที่อยากให้เพิ่มในเว็บไซต์</label>
+          <textarea class="form-control" rows="3" placeholder="เช่น ปฏิทินกิจกรรม, ตารางสอน, แกลเลอรีภาพ..."></textarea>
+        </div>
+        <div class="form-group" style="margin-top:12px">
+          <label class="form-label">ข้อเสนอแนะอื่น ๆ</label>
+          <textarea class="form-control" rows="2" placeholder="กรอกความคิดเห็น..."></textarea>
+        </div>
+      </div>
+
+      <button class="btn-submit" onclick="submitForm()">✅ ส่งแบบประเมิน</button>
+    </div>
+  </div><!-- /tab-assess -->
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+const C = 2 * Math.PI * 50;
+function makeDonut(label, score, color, container) {
+  const filled = C * (score/5), empty = C - filled;
+  const wrap = document.createElement('div');
+  wrap.className = 'donut-wrap';
+  wrap.innerHTML = `
+    <div class="donut-container" style="width:130px;height:130px">
+      <svg class="donut-svg" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="50" fill="none" stroke="#ccfbf1" stroke-width="13"/>
+        <circle cx="60" cy="60" r="50" fill="none" stroke="${color}" stroke-width="13"
+          stroke-dasharray="${filled.toFixed(1)} ${empty.toFixed(1)}"/>
+      </svg>
+      <div class="donut-center">
+        <div style="font-size:20px;font-weight:700;color:${color}">${score.toFixed(2)}</div>
+        <div style="font-size:10px;color:var(--slate-lt)">/ 5.00</div>
+      </div>
+    </div>
+    <div style="font-size:11px;font-weight:600;color:var(--slate);text-align:center;line-height:1.5">${label}</div>
+  `;
+  container.appendChild(wrap);
+}
+
+const satData = [
+  { label:'ความสวยงาม<br>ของการออกแบบ',       score:4.52 },
+  { label:'ความรวดเร็ว<br>ในการโหลด',           score:4.44 },
+  { label:'ความง่ายในการ<br>ใช้งาน (UX)',        score:4.61 },
+  { label:'ความครบถ้วน<br>ของข้อมูล',            score:4.48 },
+  { label:'ความถี่การ<br>อัปเดตข้อมูล',          score:4.38 },
+  { label:'การแสดงผล<br>บนมือถือ',               score:4.55 },
+  { label:'ความพึงพอใจ<br>โดยรวม',               score:4.72 },
+];
+const skillData = [
+  { label:'เนื้อหาถูกต้อง<br>และทันสมัย',        score:4.57 },
+  { label:'ข้อมูลข่าวสาร<br>ครอบคลุม',           score:4.49 },
+  { label:'ค้นหาข้อมูล<br>ได้ง่าย',              score:4.55 },
+  { label:'ภาษาที่ใช้<br>เข้าใจง่าย',            score:4.63 },
+  { label:'ภาพประกอบ<br>เหมาะสม',               score:4.51 },
+];
+
+const tc = ['#0d9488','#14b8a6','#0d9488','#14b8a6','#0d9488','#14b8a6','#0d9488'];
+const sc = ['#14b8a6','#0d9488','#14b8a6','#0d9488','#14b8a6'];
+
+satData.forEach((d,i)  => makeDonut(d.label, d.score, tc[i], document.getElementById('sat-donuts')));
+skillData.forEach((d,i)=> makeDonut(d.label, d.score, sc[i], document.getElementById('skill-donuts')));
+
+const satItems = [
+  'ความสวยงามและความทันสมัยของการออกแบบเว็บไซต์',
+  'ความรวดเร็วในการโหลดหน้าเว็บไซต์',
+  'ความง่ายในการใช้งานและนำทาง (Navigation)',
+  'ความครบถ้วนของข้อมูลข่าวสารที่เผยแพร่',
+  'ความสม่ำเสมอในการอัปเดตข้อมูลข่าวสาร',
+  'การแสดงผลบนอุปกรณ์มือถือและแท็บเล็ต',
+  'ความพึงพอใจต่อเว็บไซต์โดยรวม',
+];
+const skillItems = [
+  'เนื้อหามีความถูกต้อง ครบถ้วน และทันสมัย',
+  'ข้อมูลข่าวสารและกิจกรรมครอบคลุมทุกด้าน',
+  'สามารถค้นหาข้อมูลที่ต้องการได้อย่างสะดวก',
+  'ภาษาที่ใช้ในเว็บไซต์เข้าใจง่ายและชัดเจน',
+  'ภาพประกอบและสื่อมีความเหมาะสมและน่าสนใจ',
+];
+
+function buildRows(items, tbodyId) {
+  const tbody = document.getElementById(tbodyId);
+  items.forEach((text, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${i+1}. ${text}</td>` + [5,4,3,2,1].map(s =>
+      `<td><div class="radio-group"><label class="radio-opt">
+        <input type="radio" name="${tbodyId}_${i}" value="${s}">
+      </label></div></td>`
+    ).join('');
+    tbody.appendChild(tr);
+  });
+}
+buildRows(satItems, 'sat-items');
+buildRows(skillItems, 'skill-items');
+
+function submitForm() {
+  const toast = document.getElementById('toast');
+  toast.textContent = '✅ ส่งแบบประเมินเรียบร้อยแล้ว ขอบคุณสำหรับความคิดเห็น';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+}
+</script>
+</body>
+</html>
